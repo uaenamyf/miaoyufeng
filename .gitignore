@@ -1,0 +1,14 @@
+.vscode/
+灵长类数据集/
+dataset/
+output/
+paper/
+research-PAMtest/
+
+# 文件
+combined_spectrograms.png
+fbank.png
+melspectrogram.png
+mfcc.png
+test_0.zip
+train_0.zip
