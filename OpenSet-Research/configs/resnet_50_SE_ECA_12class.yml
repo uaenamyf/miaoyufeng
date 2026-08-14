@@ -1,0 +1,48 @@
+# 数据集参数 — 12类已知，排除 ns-2(5) 和 zwy-5(13)
+dataset_conf:
+  dataset:
+    min_duration: 0
+    max_duration: 3
+    sample_rate: 32000
+    use_dB_normalization: True
+    target_dB: -20
+  dataLoader:
+    batch_size: 64
+    drop_last: True
+    num_workers: 16
+  eval_conf:
+    batch_size: 64
+    max_duration: 20
+  train_list: 'dataset/openset_12class/train_list.txt'
+  test_list: 'dataset/openset_12class/test_list.txt'
+  label_list_path: 'dataset/openset_12class/label_list.txt'
+
+preprocess_conf:
+  use_hf_model: False
+  feature_method: 'MelSpectrogram'
+  method_args:
+    n_mels: 80
+
+model_conf:
+  model: 'resnet_50_SE_ECA'
+  model_args:
+    num_class: null
+    dropout: 0.2
+
+optimizer_conf:
+  optimizer: 'Adam'
+  optimizer_args:
+    lr: 0.001
+    weight_decay: !!float 1e-5
+  scheduler: 'WarmupCosineSchedulerLR'
+  scheduler_args:
+    min_lr: !!float 1e-5
+    max_lr: 0.001
+    warmup_epoch: 5
+
+train_conf:
+  enable_amp: True
+  use_compile: False
+  label_smoothing: 0.1
+  max_epoch: 25
+  log_interval: 10

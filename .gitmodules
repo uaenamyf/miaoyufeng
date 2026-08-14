@@ -1,9 +1,0 @@
-[submodule "closed_set_identification"]
-	path = closed_set_identification
-	url = https://github.com/uaenamyf/closed_set_identification.git
-[submodule "OpenSet-Research"]
-	path = OpenSet-Research
-	url = https://github.com/uaenamyf/OpenSet-Research.git
-[submodule "PAM-FineTurning-distill"]
-	path = PAM-FineTurning-distill
-	url = https://github.com/uaenamyf/PAM-FineTurning-distill.git

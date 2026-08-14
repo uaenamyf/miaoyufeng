@@ -1,0 +1,54 @@
+# 数据集参数
+dataset_conf:
+  dataset:
+    min_duration: 0
+    max_duration: 3
+    sample_rate: 32000
+    use_dB_normalization: True
+    target_dB: -20
+  dataLoader:
+    batch_size: 64
+    drop_last: True
+    num_workers: 8
+  eval_conf:
+    batch_size: 64
+    max_duration: 3
+  train_list: 'dataset/train_list_features.txt'
+  test_list: 'dataset/test_list_features.txt'
+  label_list_path: 'dataset/label_list.txt'
+
+# 数据预处理参数
+preprocess_conf:
+  use_hf_model: False
+  feature_method: 'MFCC'
+  method_args:
+    n_mfcc: 40          # MFCC 维度
+    melkwargs:
+      n_mels: 80  
+
+model_conf:
+  model: 'SimpleCNN'
+  model_args:
+    num_class: null
+    base_channels: 32
+    dropout: 0.2
+
+optimizer_conf:
+  optimizer: 'Adam'
+  optimizer_args:
+    lr: 0.001
+    weight_decay: !!float 1e-5
+  scheduler: 'WarmupCosineSchedulerLR'
+  scheduler_args:
+    min_lr: !!float 1e-5
+    max_lr: 0.001
+    warmup_epoch: 5
+
+train_conf:
+  enable_amp: False
+  use_compile: False
+  label_smoothing: 0.1
+  max_epoch: 25
+  log_interval: 10
+
+
