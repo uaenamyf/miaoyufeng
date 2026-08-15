@@ -28,7 +28,9 @@ In an open population, the model must reject unfamiliar (unknown) individuals ra
     └── only_12_known_raw/            # Train on 12 known classes only, raw audio (primary protocol)
 ```
 
-> `dataset/`, `models/`, `output/` and `log/` are generated locally at runtime and are excluded from version control (see `.gitignore`).
+> `dataset/`, `output/` and `log/` are generated locally at runtime and are excluded from version control (see `.gitignore`).
+>
+> **Pre-trained weights**: `experiments/only_12_known_raw/fold_0/models/` ships with two checkpoints — `ce_model.pth` (cross-entropy trained feature extractor) and `eos_model.pth` (entropic open-set fine-tuned) — so the open-set experiments can be reproduced without retraining. Weights for fold_1–fold_4 are excluded to keep the repository lightweight; run `run_cv.py` to generate them.
 
 ## Installation
 
